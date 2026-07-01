@@ -11,6 +11,7 @@
         measured,
         type,
         location,
+        heart_rate,
         payload,
         registered
         )
@@ -19,11 +20,13 @@
         #{measured},
         #{type},
         ST_SRID(POINT(#{lng}, #{lat}), 4326),
+        #{heartRate},
         #{payload},
         #{registered}
         )
         ON DUPLICATE KEY UPDATE
         location = VALUES(location),
+        heart_rate = VALUES(heart_rate),
         payload = VALUES(payload),
         registered = VALUES(registered)
     </insert>

@@ -9,6 +9,7 @@ public class SensorDataDto {
     private String type;
     private Double lat;
     private Double lng;
+    private Integer heartRate;
     private String payload;
     private LocalDateTime registered;
 
@@ -54,6 +55,13 @@ public class SensorDataDto {
     }
     public void setRegistered(LocalDateTime registered) {
         this.registered = registered;
+    }
+    public Integer getHeartRate() {
+        return heartRate;
+    }
+
+    public void setHeartRate(Integer heartRate) {
+        this.heartRate = heartRate;
     }
 
 }

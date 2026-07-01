@@ -30,6 +30,11 @@ public class SensorDataService {
         JsonNode gps = root.get("gps");
         Double lat = gps.get("lat").asDouble();
         Double lng = gps.get("lng").asDouble();
+        Integer heartRate = null;
+        if (root.has("heartRate") && !root.get("heartRate").isNull()) {
+            heartRate = root.get("heartRate").asInt();
+        }
+
 
         SensorDataDto dto = new SensorDataDto();
         dto.setDuid(uuid);
@@ -37,6 +42,7 @@ public class SensorDataService {
         dto.setType("gps");
         dto.setLat(lat);
         dto.setLng(lng);
+        dto.setHeartRate(heartRate);
         dto.setPayload(payload);
         dto.setRegistered(LocalDateTime.now());
 
