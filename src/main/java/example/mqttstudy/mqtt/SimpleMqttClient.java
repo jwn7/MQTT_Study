@@ -1,7 +1,9 @@
 package example.mqttstudy.mqtt;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
+import example.mqttstudy.service.SensorDataService;
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.MqttCallback;
 import org.eclipse.paho.client.mqttv3.MqttClient;
@@ -17,6 +19,12 @@ import jakarta.annotation.PreDestroy;
 
 @Component
 public class SimpleMqttClient {
+
+    private final SensorDataService sensorDataService;
+
+    public SimpleMqttClient(SensorDataService sensorDataService) {
+        this.sensorDataService = sensorDataService;
+    }
 
     @Value("${mqtt.broker-url}")
     private String brokerUrl;
@@ -51,11 +59,21 @@ public class SimpleMqttClient {
             }
 
             @Override
-            public void messageArrived(String topic, MqttMessage message) throws Exception {
-                String payload = new String(message.getPayload(), StandardCharsets.UTF_8);
+            public void messageArrived(String topic, MqttMessage message) {
+                byte[] rawPayload = message.getPayload();
+                String payload = new String(rawPayload, StandardCharsets.UTF_8);
 
                 System.out.println("MQTT 수신 topic = " + topic);
+                System.out.println("MQTT raw payload bytes = " + Arrays.toString(rawPayload));
+                System.out.println("MQTT raw payload length = " + rawPayload.length);
                 System.out.println("MQTT 수신 payload = " + payload);
+
+                try {
+                    sensorDataService.saveGpsPayload(payload);
+                } catch (Exception e) {
+                    System.out.println("DB 저장 실패");
+                    e.printStackTrace();
+                }
             }
 
             @Override

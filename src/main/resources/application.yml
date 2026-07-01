@@ -2,9 +2,20 @@ spring:
   application:
     name: MqttStudy
 
+  datasource:
+    url: jdbc:mysql://localhost:3306/mqtt_study?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
 mqtt:
   broker-url: tcp://localhost:1883
   username: guest
   password: guest
   client-id: spring-mqtt-practice
   topic: wbms/+
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

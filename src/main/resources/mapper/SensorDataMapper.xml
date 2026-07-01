@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="example.mqttstudy.mapper.SensorDataMapper">
+
+    <insert id="upsertSensorData" parameterType="example.mqttstudy.dto.SensorDataDto">
+        INSERT INTO sensor_data (
+        duid,
+        measured,
+        type,
+        location,
+        payload,
+        registered
+        )
+        VALUES (
+        #{duid},
+        #{measured},
+        #{type},
+        ST_SRID(POINT(#{lng}, #{lat}), 4326),
+        #{payload},
+        #{registered}
+        )
+        ON DUPLICATE KEY UPDATE
+        location = VALUES(location),
+        payload = VALUES(payload),
+        registered = VALUES(registered)
+    </insert>
+
+</mapper>
